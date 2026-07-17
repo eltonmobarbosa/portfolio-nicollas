@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/*
+  Paleta oficial do projeto (arquivo "paleta de cores nova"):
+  mist #A0BED9 · deep #172621 · moss #2E4036
+  bronze #A67951 · champagne #D9A273
+*/
+@theme {
+  --color-mist: #a0bed9;
+  --color-deep: #172621;
+  --color-moss: #2e4036;
+  --color-bronze: #a67951;
+  --color-champagne: #d9a273;
+
+  --color-ivory: #f2ede4;
+  --color-sage: #aebbb2;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Archivo", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-deep text-ivory font-sans antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  @apply bg-champagne text-deep;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-mist;
+}
+
+/* Entrada orquestrada do hero */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  opacity: 0;
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Revelação ao rolar (controlada pelo hook useInView) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
